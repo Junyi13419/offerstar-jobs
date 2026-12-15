@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027校招信息汇总 · SHENJI·OfferStar</title>
+    <link rel="stylesheet" href="style.css?v=20261214c">
+    <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="nav">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon">✦</span>
+                <span class="logo-text">OfferStar AI</span>
+            </a>
+            <nav class="nav-menu">
+                <a href="index.html" data-nav="home">首页</a>
+                <a href="pricing.html" data-nav="page">定价</a>
+                <a href="guide.html" data-nav="page">使用教程</a>
+                <a href="https://www.offerstar.cn/profile" target="_blank" rel="noopener noreferrer" data-nav="external">个人中心</a>
+                <a href="recruitment.html#list" class="nav-active" data-nav="current">2027校招信息汇总</a>
+                <a href="resume.html" data-nav="page">简历制作</a>
+                <a href="assist.html" data-nav="page">网申助手</a>
+                <a href="contact.html" data-nav="contact">联系我们</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero 横幅区 -->
+    <section class="hero">
+        <div class="hero-inner">
+            <h1 class="hero-title">2027届秋招｜春招｜日常实习｜暑期实习岗位汇总</h1>
+            <div class="hero-divider"><span>汇聚校招 · 一网打尽</span></div>
+            <p class="hero-desc">最新最全的校园招聘岗位汇总，涵盖互联网、国企、央企、银行等岗位，每天实时更新全国各地招聘岗位，打破招聘信息差</p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-label">今日更新岗位数</span>
+                    <span class="hero-stat-value" id="statToday">0</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-label">已更新岗位数</span>
+                    <span class="hero-stat-value" id="statTotal">0</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI 推广区 -->
+    <section class="promo">
+        <div class="promo-inner">
+            <div class="promo-text">
+                <h3>AI答题，搞定烦人的测评、笔试、考试等，双机位也能用</h3>
+                <a href="#" class="promo-btn">立即免费试用 → 注册可免费试用，拿捏笔试面试</a>
+            </div>
+            <div class="promo-brand">
+                <div class="promo-brand-badge">校招神器</div>
+                <div class="promo-brand-name">找个班上 · AI网申助手</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 搜索筛选区 -->
+    <section class="filter-section">
+        <div class="filter-inner">
+            <div class="filter-grid">
+                <div class="filter-field">
+                    <label>公司名称</label>
+                    <input type="text" id="filterCompany" placeholder="输入公司名称">
+                </div>
+                <div class="filter-field">
+                    <label>批次</label>
+                    <select id="filterBatch">
+                        <option value="">请选择批次</option>
+                        <option value="2027届">2027届</option>
+                        <option value="2026届">2026届</option>
+                    </select>
+                </div>
+                <div class="filter-field">
+                    <label>行业</label>
+                    <select id="filterIndustry">
+                        <option value="">全部行业</option>
+                    </select>
+                </div>
+                <div class="filter-field">
+                    <label>工作地点</label>
+                    <select id="filterCity">
+                        <option value="">全部地点</option>
+                    </select>
+                </div>
+                <div class="filter-field">
+                    <label>求职岗位</label>
+                    <input type="text" id="filterPosition" placeholder="输入岗位关键词">
+                </div>
+                <div class="filter-field">
+                    <label>招聘类型</label>
+                    <select id="filterChannel">
+                        <option value="">请选择类型</option>
+                        <option value="校招">校招</option>
+                        <option value="日常实习">日常实习</option>
+                        <option value="暑期实习">暑期实习</option>
+                        <option value="社招">社招</option>
+                    </select>
+                </div>
+            </div>
+            <div class="filter-actions">
+                <button class="btn-search" id="btnSearch">搜 索</button>
+                <button class="btn-reset" id="btnReset">重 置</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 岗位表格列表 -->
+    <main class="list-section" id="list">
+        <div class="list-inner">
+            <!-- 搜索结果提示条（每次筛选后反馈匹配数量） -->
+            <div class="result-hint" id="resultHint"></div>
+
+            <div class="table-wrapper">
+                <table class="job-table" id="jobTable">
+                    <thead>
+                        <tr>
+                            <th class="col-company">公司名称</th>
+                            <th class="col-title">标题</th>
+                            <th class="col-batch">批次</th>
+                            <th class="col-time">更新时间</th>
+                            <th class="col-positions">招聘岗位</th>
+                            <th class="col-location">工作地点</th>
+                            <th class="col-industry">行业</th>
+                            <th class="col-type">招聘类型</th>
+                            <th class="col-action">截止时间</th>
+                            <th class="col-action">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="jobTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="empty-row" id="emptyRow" style="display:none;">
+                <p>暂无匹配的岗位数据</p>
+            </div>
+
+            <!-- 分页 -->
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <p>SHENJI·OfferStar · 数据来源：OfferStar 招聘平台 · 每日自动更新 · 共 <span id="footerTotal">0</span> 条岗位记录</p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js?v=20261214c"></script>
+</body>
+</html>
